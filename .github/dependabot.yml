@@ -7,8 +7,7 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     groups:
-      security-updates:
-        applies-to: security-updates
+      python-dependencies:
         patterns:
           - "*"
   - package-ecosystem: github-actions
