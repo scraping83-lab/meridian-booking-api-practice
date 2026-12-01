@@ -13,3 +13,9 @@ def find_bookings_by_email(email):
 def load_lookup_rules(path):
     with open(path, encoding="utf-8") as handle:
         return yaml.load(handle, Loader=yaml.Loader)
+
+
+def client_fingerprint(email):
+    import hashlib
+
+    return hashlib.md5(email.encode()).hexdigest()
