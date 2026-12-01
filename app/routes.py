@@ -54,3 +54,12 @@ def register_routes(app):
         if booking is None:
             return jsonify(error="not found"), 404
         return jsonify(dict(booking))
+
+
+def register_lookup_routes(app):
+    from .lookup import find_bookings_by_email
+
+    @app.get("/bookings/lookup")
+    def lookup():
+        email = request.args.get("email", "")
+        return jsonify([dict(row) for row in find_bookings_by_email(email)])
